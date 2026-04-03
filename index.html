@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة النخبة PRO | الفخامة في التعلم</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap');
+        body { font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        .cart-drawer { transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .cart-hidden { transform: translateX(100%); }
+        /* تأثير الزجاج المظلم */
+        .glass-effect { background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(12px); }
+        .spot-card:hover img { transform: scale(1.1); filter: grayscale(0); }
+        .spot-card img { filter: grayscale(0.3); transition: 0.7s; }
+        
+        /* ألوان مخصصة للذهبي */
+        .text-gold { color: #D4AF37; }
+        .bg-gold { background-color: #D4AF37; }
+        .border-gold { border-color: #D4AF37; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200">
+
+    <div class="bg-gradient-to-r from-amber-600 to-yellow-500 text-slate-950 text-center py-2 text-sm font-black shadow-lg">
+        👑 تصميم ملكي فريد متاح الآن للشراء! تواصل معنا لامتلاك الموقع.
+    </div>
+
+    <nav class="glass-effect shadow-xl sticky top-0 z-50 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-gold p-2 rounded-xl shadow-amber-500/20 shadow-lg">
+                    <i class="fas fa-book-open text-slate-900 text-2xl"></i>
+                </div>
+                <span class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-amber-200 to-yellow-500">نخبة الكتب</span>
+            </div>
+            
+            <div class="hidden md:flex gap-8 font-bold text-slate-400">
+                <a href="#home" class="hover:text-gold transition">الرئيسية</a>
+                <a href="#books" class="hover:text-gold transition">المتجر</a>
+                <a href="#places" class="hover:text-gold transition">الفروع</a>
+                <a href="#sale" class="text-amber-500 font-black border-b-2 border-amber-500">اطلب الموقع</a>
+            </div>
+
+            <button onclick="toggleCart()" class="relative p-3 bg-slate-800 border border-slate-700 rounded-xl hover:bg-slate-700 transition">
+                <i class="fas fa-shopping-bag text-gold"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-slate-900 text-xs rounded-full h-6 w-6 flex items-center justify-center border-2 border-slate-900 font-bold">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <section id="home" class="relative bg-slate-900 py-32 px-6 overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        <div class="max-w-7xl mx-auto text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-black text-white mb-6 leading-tight">عالم المعرفة <br><span class="text-gold">بين يديك</span></h1>
+            <p class="text-slate-400 text-xl mb-10 max-w-2xl mx-auto font-light leading-relaxed">تصفح أرقى المراجع العلمية والأدبية في واجهة عصرية تليق بمستوى تطلعاتك.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#books" class="bg-gold text-slate-950 px-10 py-4 rounded-full font-black text-lg hover:scale-105 transition shadow-2xl shadow-amber-500/20">ابدأ التسوق</a>
+                <a href="#sale" class="bg-slate-800 text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-slate-700 transition border border-slate-600">امتلك هذا التصميم</a>
+            </div>
+        </div>
+    </section>
+
+    <main id="books" class="max-w-7xl mx-auto px-6 py-20">
+        <div class="text-right mb-16">
+            <h2 class="text-4xl font-black text-white italic">الإصدارات الفاخرة</h2>
+            <div class="h-1.5 w-32 bg-gold mt-4 rounded-full"></div>
+        </div>
+        <div id="books-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10"></div>
+    </main>
+
+    <section id="places" class="bg-slate-900/50 py-24 px-6 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-gold mb-4">فروعنا الملكية</h2>
+                <p class="text-slate-500">نصمم لك بيئة هادئة تساعدك على بلوغ القمة</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-right">
+                <div class="spot-card group relative h-[450px] rounded-[2.5rem] overflow-hidden border border-slate-800">
+                    <img src="https://images.unsplash.com/photo-1521714161819-15534968fc5f?w=600" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent p-10 flex flex-col justify-end">
+                        <span class="text-gold font-bold mb-2">فرع المعادي</span>
+                        <h3 class="text-2xl font-black text-white mb-3">الجناح الكلاسيكي</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">أثاث فاخر وإضاءة مدروسة بعناية للطلاب المتميزين.</p>
+                    </div>
+                </div>
+                <div class="spot-card group relative h-[450px] rounded-[2.5rem] overflow-hidden border border-slate-800">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent p-10 flex flex-col justify-end">
+                        <span class="text-gold font-bold mb-2">فرع التجمع</span>
+                        <h3 class="text-2xl font-black text-white mb-3">الركن العصري</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">أحدث التقنيات ووسائل الراحة في مساحة عمل مشتركة.</p>
+                    </div>
+                </div>
+                <div class="spot-card group relative h-[450px] rounded-[2.5rem] overflow-hidden border border-slate-800">
+                    <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=600" class="absolute inset-0 w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent p-10 flex flex-col justify-end">
+                        <span class="text-gold font-bold mb-2">فرع النيل</span>
+                        <h3 class="text-2xl font-black text-white mb-3">إطلالة العباقرة</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed">هدوء النيل مع كوب قهوة مجاني لكل باحث.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sale" class="py-24 px-6 bg-slate-950">
+        <div class="max-w-4xl mx-auto bg-slate-900 border border-slate-800 rounded-[3rem] p-16 text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+            
+            <h2 class="text-4xl font-black text-white mb-6 leading-tight">اجعل مشروعك يبدو <span class="text-gold">احترافياً</span></h2>
+            <p class="text-slate-400 text-lg mb-12">هذا القالب مصمم بعناية فائقة ليعطي عملاءك انطباعاً بالفخامة والثقة. احصل عليه الآن برقم هاتفك الشخصي.</p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a href="https://wa.me/+201025850898" class="flex items-center gap-4 bg-gold text-slate-950 px-12 py-5 rounded-2xl text-2xl font-black hover:scale-105 transition">
+                    <i class="fab fa-whatsapp"></i> تواصل معي الآن
+                </a>
+                <div class="text-slate-500 font-bold">أو اتصل بـ: +201025850898</div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/80 z-[60] hidden opacity-0 transition-opacity duration-500"></div>
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-slate-900 z-[70] shadow-2xl cart-drawer cart-hidden flex flex-col border-r border-slate-800 text-right">
+        <div class="p-8 border-b border-slate-800 flex justify-between items-center">
+            <button onclick="toggleCart()" class="text-slate-400 hover:text-white text-3xl">&times;</button>
+            <div>
+                <h2 class="text-2xl font-black text-white">حقيبة المشتريات</h2>
+                <p id="items-count-text" class="text-gold text-sm font-bold">0 عناصر</p>
+            </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6"></div>
+        <div class="p-8 border-t border-slate-800">
+            <div class="flex justify-between items-center mb-8">
+                <span id="cart-total" class="text-3xl font-black text-gold">0 EGP</span>
+                <span class="text-slate-400 font-bold text-lg text-right">الإجمالي المستحق:</span>
+            </div>
+            <button class="w-full bg-gold text-slate-950 py-5 rounded-2xl font-black text-xl hover:bg-amber-500 transition shadow-lg">تأكيد الطلب والدفع</button>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 py-12 border-t border-slate-900 text-center">
+        <div class="text-gold text-3xl mb-6"><i class="fas fa-crown"></i></div>
+        <p class="text-slate-500 font-bold">© 2026 مكتبة النخبة - جميع الحقوق محفوظة</p>
+        <p class="text-slate-700 text-xs mt-2">تصميم حصري للبيع</p>
+    </footer>
+
+    <script>
+        const books = [
+            { id: 1, title: "فيزياء العباقرة 2026", price: 250, category: "علمي", img: "https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=400" },
+            { id: 2, title: "كنوز التاريخ العربي", price: 190, category: "أدبي", img: "https://images.unsplash.com/photo-1491843384429-171f1f2079e8?w=400" },
+            { id: 3, title: "المرجع الشامل في اللغة", price: 175, category: "لغات", img: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400" },
+            { id: 4, title: "كيمياء المعامل الحديثة", price: 210, category: "علمي", img: "https://images.unsplash.com/photo-1532012197267-da84d127e765?w=400" },
+            { id: 5, title: "أسرار الفلسفة", price: 155, category: "أدبي", img: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400" },
+            { id: 6, title: "الرياضيات التطبيقية", price: 280, category: "علمي", img: "https://images.unsplash.com/photo-1509228468518-180dd482180c?w=400" },
+            { id: 7, title: "رواية ليل طويل", price: 120, category: "ترفيهي", img: "https://images.unsplash.com/photo-1512820790803-83ca734da794?w=400" },
+            { id: 8, title: "مجموعة خرائط جغرافية", price: 90, category: "أدوات", img: "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=400" },
+        ];
+
+        let cart = [];
+
+        function displayBooks() {
+            const container = document.getElementById('books-container');
+            container.innerHTML = books.map(book => `
+                <div class="bg-slate-900 rounded-[2.5rem] p-5 shadow-2xl transition-all duration-500 group border border-slate-800 text-right hover:border-gold/50">
+                    <div class="relative overflow-hidden rounded-[2rem] mb-6">
+                        <img src="${book.img}" class="w-full h-72 object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100">
+                        <span class="absolute top-4 right-4 bg-slate-900/80 text-gold text-xs font-black px-4 py-1.5 rounded-full border border-gold/30">${book.category}</span>
+                    </div>
+                    <h4 class="text-xl font-black text-white mb-2">${book.title}</h4>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-2xl font-black text-gold">${book.price} <small class="text-xs">EGP</small></span>
+                        <button onclick="addToCart(${book.id})" class="bg-gold text-slate-950 w-12 h-12 rounded-xl hover:bg-white transition-all flex items-center justify-center shadow-lg active:scale-90">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(bookId) {
+            const book = books.find(b => b.id === bookId);
+            cart.push(book);
+            updateCartUI();
+            showToast();
+        }
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            const countText = document.getElementById('items-count-text');
+
+            cartCount.innerText = cart.length;
+            countText.innerText = `${cart.length} منتجات في الحقيبة`;
+            
+            if(cart.length === 0) {
+                cartItems.innerHTML = `<div class="text-center py-20 text-slate-700"><i class="fas fa-shopping-basket text-6xl mb-4"></i><p>الحقيبة فارغة</p></div>`;
+                cartTotal.innerText = '0 EGP';
+                return;
+            }
+
+            cartItems.innerHTML = cart.map((item, index) => `
+                <div class="flex items-center gap-4 p-4 bg-slate-800/50 rounded-2xl border border-slate-700 transition">
+                    <img src="${item.img}" class="w-16 h-16 rounded-xl object-cover">
+                    <div class="flex-1 text-right">
+                        <h5 class="font-bold text-white text-sm">${item.title}</h5>
+                        <p class="text-gold font-black text-xs">${item.price} EGP</p>
+                    </div>
+                    <button onclick="removeFromCart(${index})" class="text-red-400 hover:text-red-600"><i class="fas fa-trash-alt"></i></button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotal.innerText = `${total} EGP`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            drawer.classList.toggle('cart-hidden');
+            overlay.classList.toggle('hidden');
+            setTimeout(() => overlay.classList.toggle('opacity-100'), 10);
+        }
+
+        function showToast() {
+            if(!document.getElementById('toast')) {
+                const toast = document.createElement('div');
+                toast.id = 'toast';
+                toast.className = 'fixed bottom-10 right-10 bg-gold text-slate-950 px-8 py-4 rounded-2xl z-[100] font-black shadow-2xl animate-bounce';
+                toast.innerText = 'تمت الإضافة بنجاح ✨';
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 2000);
+            }
+        }
+
+        displayBooks();
+    </script>
+</body>
+</html>
